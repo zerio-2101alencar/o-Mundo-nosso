@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Universo Secreto ❤️</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ffb3c1;
+            --background-color: #fff0f3;
+            --text-color: #590d22;
+            --white: #ffffff;
+            --gold: #ffb703;
+            --dark-bg: #0b0104;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* --- CHUVA DE CORAÇÕES --- */
+        .heart-glow {
+            position: fixed;
+            top: -10vh;
+            color: var(--primary-color);
+            opacity: 0.6;
+            z-index: 999;
+            pointer-events: none;
+            animation: drop linear forwards;
+        }
+        @keyframes drop { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* ANIMAÇÃO DO REDEMOINHO */
+        .efeito-redemoinho {
+            animation: vortex 1.5s ease-in-out forwards !important;
+        }
+
+        @keyframes vortex {
+            0% { transform: rotate(0deg) scale(1); opacity: 1; filter: blur(0px); }
+            100% { transform: rotate(1080deg) scale(0); opacity: 0; filter: blur(10px); }
+        }
+
+        /* BOTÕES UNIVERSAIS */
+        .btn-universal {
+            width: 100%; background: linear-gradient(135deg, var(--primary-color), #e03a5c);
+            color: var(--white); border: none; padding: 1rem; font-size: 1.1rem;
+            border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+        .btn-universal:hover { transform: translateY(-2px); }
+
+        .btn-voltar {
+            background: linear-gradient(135deg, #6c757d, #495057);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .btn-voltar:hover { background: linear-gradient(135deg, #495057, #343a40); }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37, #aa7c11);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        .btn-gold:hover { background: linear-gradient(135deg, #f3e5ab, #d4af37); color: #000; }
+
+        /* Botão alternador dentro da certidão */
+        .btn-alternar {
+            background: #8b6c3f;
+            color: #fffbf0;
+            border: none;
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+            text-transform: uppercase;
+            font-family: 'Segoe UI', sans-serif;
+            transition: 0.2s;
+            vertical-align: middle;
+        }
+        .btn-alternar:hover {
+            background: #cc0044;
+        }
+
+        /* ESTRUTURA GLOBAL DE SEÇÕES */
+        .site-section {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            padding: 4rem 1rem;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        /* ==========================================
+           ETAPA 1: TELA DE CADASTRO
+        ========================================== */
+        #etapa-cadastro {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #2d0410, #0b0104);
+            transform-origin: center center;
+        }
+
+        .bg-foto1 {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('foto1.webp');
+            background-size: cover;
+            background-position: center;
+            filter: blur(8px) brightness(0.4);
+            transform: scale(1.1);
+            z-index: 1;
+        }
+
+        .card-cadastro {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 420px;
+            color: var(--text-color);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+
+        .card-cadastro h2 { color: var(--primary-color); margin-bottom: 1.5rem; text-align: center; }
+
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem; }
+        .form-group input {
+            width: 100%; padding: 0.8rem; border: 2px solid var(--secondary-color);
+            border-radius: 10px; font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus { border-color: var(--primary-color); }
+
+        /* ==========================================
+           ETAPA 2: O TÚNEL DOS MOMENTOS FOFOS
+        ========================================== */
+        #etapa-tunel {
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(to bottom, #0b0104, #2d0410, #0b0104);
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .tunel-header { text-align: center; margin-bottom: 4rem; }
+        .tunel-header h2 { font-size: 2.2rem; color: var(--secondary-color); }
+        .tunel-header p { margin-top: 0.5rem; opacity: 0.8; }
+
+        .linha-do-tempo {
+            max-width: 500px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .momento-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .box-imagem-fallback {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #400718;
+            position: relative;
+        }
+
+        .momento-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .momento-card p {
+            margin-top: 12px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        /* ==========================================
+           ETAPA 3: TEXTO FOFO DE 25 LINHAS
+        ========================================== */
+        #etapa-carta {
+            justify-content: center;
+            align-items: center;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .papel-carta {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(89, 13, 34, 0.15);
+            max-width: 650px;
+            width: 100%;
+            border-left: 8px solid var(--primary-color);
+        }
+
+        .papel-carta h2 { text-align: center; color: var(--primary-color); margin-bottom: 2rem; }
+
+        .texto-25-linhas {
+            font-size: 1.1rem;
+            line-height: 2;
+            text-align: justify;
+            white-space: pre-line;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .assinatura {
+            text-align: right;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* ==========================================
+           ETAPA 4: PÁGINA FINAL COM NEYMAR (FOTO 5)
+        ========================================== */
+        #etapa-neymar {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #141e30, #243b55);
+        }
+
+        .card-neymar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--gold);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .card-neymar h2 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(255,183,3,0.3);
+        }
+
+        .card-neymar p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-top: 1.2rem;
+            color: #f8f9fa;
+        }
+
+        .area-botoes-finais {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        /* ==========================================
+           ETAPA 5: ADIVINHAR A SENHA
+        ========================================== */
+        #etapa-segredo {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1f0318, #080106);
+        }
+
+        .card-segredo {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+        }
+
+        .card-segredo h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .card-segredo p {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .input-senha-final {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.4);
+            color: var(--white);
+            border-radius: 12px;
+            outline: none;
+            margin-bottom: 1.5rem;
+            transition: 0.3s;
+        }
+        .input-senha-final:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .lock-wrapper {
+            margin: 2rem 0;
+            font-size: 5rem;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .texto-sucesso {
+            display: none;
+            color: #2ec4b6;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            line-height: 1.5;
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.04); opacity: 1; text-shadow: 0 0 10px rgba(46,196,182,0.5); }
+        }
+
+        /* ==========================================
+           ETAPA 6: CERTIDÃO DE CASAMENTO REPLICADA
+        ========================================== */
+        #etapa-certidao {
+            background-color: #f4ebd0;
+            color: #1a1a1a;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 1rem;
+        }
+
+        .papel-certidao {
+            background-color: #fffbf0;
+            width: 100%;
+            max-width: 800px;
+            border: 4px double #8b6c3f;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            position: relative;
+            font-family: 'Times New Roman', Times, serif;
+            margin-bottom: 3rem;
+        }
+
+        .papel-certidao::before {
+            content: ''; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px;
+            border: 1px solid #8b6c3f; pointer-events: none;
+        }
+
+        .certidao-brasao {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: #3a5335;
+        }
+
+        .certidao-topo {
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+        .certidao-topo h1 { font-size: 1.8rem; margin-top: 0.5rem; color: #111; border-bottom: 2px solid #8b6c3f; padding-bottom: 5px; display: inline-block; }
+
+        .certidao-matricula {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            background: #eadeb8;
+            padding: 5px;
+            border: 1px solid #8b6c3f;
+        }
+
+        .tabela-certidao {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+        .tabela-certidao td {
+            border: 1px solid #8b6c3f;
+            padding: 10px;
+            vertical-align: middle;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        .tabela-certidao .label-bold {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: #444;
+            background-color: #f7f1df;
+            width: 25%;
+        }
+
+        .certidao-texto-formal {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            text-align: justify;
+            margin: 2rem 0;
+            text-indent: 2rem;
+        }
+
+        .certidao-rodape {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .carimbo-digital {
+            border: 2px dashed #1d3557;
+            padding: 10px;
+            color: #1d3557;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            text-align: center;
+            transform: rotate(-3deg);
+            max-width: 220px;
+        }
+
+        .assinatura-oficial {
+            text-align: center;
+            width: 250px;
+            font-size: 0.95rem;
+            border-top: 1px solid #111;
+            padding-top: 5px;
+        }
+
+        /* ==========================================
+           PLANEJAMENTO E VALORES DO CASAMENTO REAL
+        ========================================== */
+        .container-planejamento {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(11, 1, 4, 0.6);
+            border: 2px solid var(--secondary-color);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .pergunta-real {
+            font-size: 2.2rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.6);
+            animation: pulseTexto 2.5s infinite ease-in-out;
+        }
+
+        @keyframes pulseTexto {
+            0%, 100% { transform: scale(1); opacity: 0.95; }
+            50% { transform: scale(1.02); color: var(--secondary-color); opacity: 1; }
+        }
+
+        .grid-casamentos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+            .grid-casamentos { grid-template-columns: 1fr; }
+        }
+
+        .card-plano {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: 0.3s ease;
+        }
+        .card-plano:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card-plano h3 {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 8px;
+        }
+
+        .card-plano ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card-plano ul li {
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: #f1f1f1;
+        }
+        .card-plano ul li::before {
+            content: '✨';
+            font-size: 0.85rem;
+        }
+
+        .card-plano .preco-estimado {
+            margin-top: 1.5rem;
+            background: rgba(255, 77, 109, 0.15);
+            border: 1px solid var(--primary-color);
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+        .card-plano .preco-estimado span {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        /* ==========================================
+           ÁREA DE DESPEDIDA COM FOTOS FLUTUANTES
+        ========================================== */
+        .container-despedida {
+            width: 100%;
+            max-width: 800px;
+            background: linear-gradient(135deg, rgba(89, 13, 34, 0.8), rgba(11, 1, 4, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .texto-obrigado {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            font-weight: 500;
+        }
+
+        /* Grid das fotos flutuantes */
+        .grid-fotos-flutuantes {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .foto-flutuante-wrapper {
+            width: 160px;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 4px solid var(--white);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            background-color: #400718;
+            position: relative;
+        }
+
+        .foto-flutuante-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Aplicação dos tempos e direções de flutuação */
+        .f-1 { animation: flutuarSuave 4s ease-in-out infinite alternate; }
+        .f-2 { animation: flutuarSuave 5s ease-in-out infinite alternate-reverse; animation-delay: 0.5s; }
+        .f-3 { animation: flutuarSuave 4.5s ease-in-out infinite alternate; animation-delay: 1s; }
+
+        @keyframes flutuarSuave {
+            0% { transform: translateY(0) rotate(-3deg); }
+            100% { transform: translateY(-15px) rotate(3deg); box-shadow: 0 15px 30px rgba(255, 77, 109, 0.3); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musicaFundo" src="1.mp3" loop></audio>
+
+    <section id="etapa-cadastro" class="site-section" style="display: flex;">
+        <div class="bg-foto1"></div>
+        <div class="card-cadastro">
+            <h2>Portal do Nosso Amor ❤️</h2>
+            <form id="meuFormulario" onsubmit="acionarRedemoinho(event)">
+                <div class="form-group">
+                    <label for="nome">Seu Nome:</label>
+                    <input type="text" id="nome" required placeholder="Digite seu nome">
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha Secreta:</label>
+                    <input type="password" id="senha" required placeholder="Crie uma senha">
+                </div>
+                <div class="form-group">
+                    <label for="data">Data de Hoje:</label>
+                    <input type="date" id="data" required>
+                </div>
+                <div class="form-group">
+                    <label for="horario">Horário Atual:</label>
+                    <input type="time" id="horario" required>
+                </div>
+                <button type="submit" class="btn-universal">Fazer Cadastro e Entrar ✨</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="etapa-tunel" class="site-section">
+        <div class="tunel-header">
+            <h2 id="titulo-boas-vindas">Bem-vindo(a) ao nosso túnel do tempo...</h2>
+            <p>Role para baixo para reviver nossos instantes mais lindos ✨</p>
+        </div>
+
+        <div class="linha-do-tempo">
+            <div class="momento-card">
+                <div class="box-imagem-fallback">
+                    <img src="foto1.webp" alt="Foto 1" onerror="this.style.display='none'; this.parentElement.style.backgroundColor='#400718';">
+                </div>
+                <p>Onde tudo ganhou mais cor e sentido... 💖</p>
+            </div>
+            <div class="momento-card">
+                <div class="box-imagem-fallback">
+                    <img src="foto2.webp" alt="Foto 2" onerror="this.style.display='none'; this.parentElement.style.backgroundColor='#400718';">
+                </div>
+                <p>Cada risada solta ao seu lado é única 🥰</p>
+            </div>
+            <div class="momento-card">
+                <div class="box-imagem-fallback">
+                    <img src="foto 3.webp" alt="Foto 3" onerror="this.style.display='none'; this.parentElement.style.backgroundColor='#400718';">
+                </div>
+                <p>Para todo o sempre, meu porto seguro 🌹</p>
+            </div>
+        </div>
+
+        <button class="btn-universal" style="max-width: 300px;" onclick="irParaCarta()">Prosseguir para a Surpresa Final ➡️</button>
+    </section>
+
+    <section id="etapa-carta" class="site-section">
+        <div class="papel-carta">
+            <h2>Minha Promessa e Declaração 📜</h2>
+            <div class="texto-25-linhas">No livro da minha life, o capítulo mais bonito começou quando você chegou.
+Lembro de cada detalhe, do seu sorriso e do brilho tão lindo no seu olhar.
+Você transformou meus dias comuns em momentos cheios de pura felicidade.
+Ao seu lado descobri que o amor não se explica, ele simplesmente se vive.
+Agradeço por cada abraço apertado que cura qualquer dia difícil ou cinzento.
+Agradeço por ser meu porto seguro, meu ponto de paz e minha melhor escolha.
+Amo a forma como você ri das minhas piadas e como me entende sem palavras.
+Nossa sintonia é perfeita, como se nossas almas já se conhecessem antes.
+Construímos pontes onde havia dúvidas e trouxemos certezas para o coração.
+Quero segurar a sua mão em todas as estações e caminhar rumo ao futuro.
+Prometo cuidar de você, te apoiar em seus sonhos e te amar intensamente.
+Nenhum texto do mundo seria capaz de expressar a imensidão desse sentimento.
+Você é a melodia perfeita da minha música favorita, o meu porto mais calmo.
+Cada segundo longe de você só serve para confirmar o quanto eu te quero perto.
+Com você aprendi que amar é partilhar detalhes, rotinas e muitos sonhos bobos.
+Olho para trás e vejo o quanto crescemos juntos e o quanto ainda vamos viver.
+O destino foi muito generoso conosco ao cruzar nossos caminhos de forma única.
+Meu coração é inteiramente seu e bate no ritmo exato do seu próprio peito.
+Quero eternizar cada risada, cada viagem e cada plano que desenhamos juntos.
+Você faz com que eu queira ser uma pessoa melhor todos os dias da minha vida.
+Obrigado por ser exatamente quem você é: o amor perfeito e ideal para mim.
+Que o nosso "nós" continue firme, forte, doce e infinitamente protegido.
+Estarei aqui para celebrar suas vitórias e te acolher nos dias mais incertos.
+Hoje comemoramos o nosso dia, mas o meu verdadeiro presente é ter você aqui.
+Te amo muito mais do que ontem e muito menos do que pretendo te amar amanhã.</div>
+            <div class="assinatura">Com todo o meu amor ❤️</div>
+
+            <button class="btn-universal" onclick="irParaNeymar()">Prosseguir ➡️</button>
+        </div>
+    </section>
+
+    <section id="etapa-neymar" class="site-section">
+        <div class="card-neymar">
+            <h2>Bênção Internacional! ⚽🔥</h2>
+            <div class="box-imagem-fallback" style="height: 350px; border: 1px solid var(--gold);">
+                <img id="imgNeymar" src="foto 5.jpeg" alt="Neymar ao nosso lado" onerror="tentarAlternativaJpg(this)">
+            </div>
+            <p>Se até o homem avaliou e deu o aval, quem sou eu para discordar? O nosso amor é padrão de jogo internacional e gol de Copa do Mundo! 🏆❤️</p>
+            
+            <button class="btn-universal" style="margin-top: 1.5rem;" onclick="irParaSegredo()">Desbloquear o Próximo Nível 🔒</button>
+
+            <div class="area-botoes-finais">
+                <button class="btn-universal btn-voltar" onclick="voltarParaCarta()">⬅️ Ler Carta</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="etapa-segredo" class="site-section">
+        <div class="card-segredo">
+            <h2>O Enigma do Nosso Tempo ⏳</h2>
+            <p>Para abrir os portões do futuro, digite a data que marca a nossa jornada de hoje:</p>
+            
+            <input type="text" id="inputSenhaFinal" class="input-senha-final" placeholder="DD/MM/AAAA" maxlength="10">
+            
+            <div class="lock-wrapper" id="lockIcon">🔒</div>
+
+            <div class="texto-sucesso" id="msgSucesso">
+                🔓 VOCÊ DESBLOQUEOU UMA NOVA FASE EM NOSSA VIDA! 💖✨
+                <button class="btn-universal btn-gold" style="margin-top:2rem;" onclick="irParaCertidao()">Visualizar Documento Oficial 📜</button>
+            </div>
+
+            <button class="btn-universal" id="btnVerificarSenha" onclick="validarSenhaFinal()">Verificar Código 🔑</button>
+        </div>
+    </section>
+
+    <section id="etapa-certidao" class="site-section">
+        
+        <div class="papel-certidao">
+            <div class="certidao-brasao">✨</div>
+            <div class="certidao-topo">
+                REPÚBLICA FEDERATIVA DO AMOR INTERNO<br>
+                REGISTRO CIVIL DAS ALMAS GÊMEAS<br>
+                COMARCA DO UNIVERSO SECRETO E INFINITO<br>
+                <h1>CERTIDÃO DE CASAMENTO</h1>
+            </div>
+
+            <div class="certidao-matricula">
+                MATRÍCULA: 0906.2026.1.0001.777.0000123-99
+            </div>
+
+            <table class="tabela-certidao">
+                <tr>
+                    <td class="label-bold">NOME DO CÔNJUGE 01</td>
+                    <td>
+                        <span id="nomeConjuge1" style="font-weight: bold; text-transform: uppercase;">ADMINISTRADOR</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-bold">NOME DO CÔNJUGE 02</td>
+                    <td>
+                        <span id="nomeConjuge2" style="font-weight: bold; text-transform: uppercase; color: #cc0044;">BRYAN ❤️</span>
+                        <button class="btn-alternar" onclick="alternarNomesConjuge()">Mudar Nome 🔄</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-bold">REGIME DE BENS</td>
+                    <td>Comunhão Plena de Afeto, Abraços Diários e Risadas Compartilhadas, com cláusula de irrevogabilidade cósmica.</td>
+                </tr>
+                <tr>
+                    <td class="label-bold">DATA E LOCAL</td>
+                    <td>Registrado em harmonia no dia <b>09 de Junho de 2026</b>, sob as estrelas testemunhas deste plano terrestre.</td>
+                </tr>
+            </table>
+
+            <div class="certidao-texto-formal">
+                Certifico que, nos termos da Lei Universal do Afeto nº 09.06/2026, artigo primeiro da Linha do Tempo e com base no livre arbítrio dos corações envolvidos, os contraentes acima qualificados uniram-se sob o selo da cumplicidade absoluta. Fica determinado por este tribunal afetivo que todo e qualquer obstáculo será superado em parceria, restando proibido por tempo indeterminado qualquer dia sem demonstrações mútuas de carinho. O presente assentamento foi lavrado no Livro das Almas Eternas, Folha 777, sob o Termo de Amor Verdadeiro.
+            </div>
+
+            <div class="certidao-rodape">
+                <div class="carimbo-digital">
+                    AUTENTICADO DIGITALMENTE<br>
+                    CÓDIGO: AMOR-ETERNO-100%<br>
+                    VERIFICAÇÃO ATIVA NO PEITO
+                </div>
+                <div>
+                    <div class="assinatura-oficial">
+                        Destino e Sorte S/A<br>
+                        <span style="font-size:0.75rem; opacity:0.7;">Oficial do Registro Civil das Almas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-planejamento">
+            <div class="pergunta-real">E o nosso casamento real, quando? 💍✨</div>
+            
+            <div class="grid-casamentos">
+                <div class="card-plano">
+                    <h3>👔 Casamento Civil</h3>
+                    <ul>
+                        <li><b>Trâmites no Cartório:</b> Processo de habilitação, taxas oficiais e emissão da certidão real.</li>
+                        <li><b>Estilo Intimista:</b> Assinatura com a presença de padrinhos essenciais e familiares próximos.</li>
+                        <li><b>Celebração Fofa:</b> Almoço ou brinde especial num restaurante aconchegante logo após o cartório.</li>
+                    </ul>
+                    <div class="preco-estimado">Custo Médio Taxas: <br><span>R$ 400 - R$ 600</span></div>
+                </div>
+
+                <div class="card-plano">
+                    <h3>⛪ Casamento na Igreja</h3>
+                    <ul>
+                        <li><b>Cerimónia Tradicional:</b> Entrada com marcha nupcial, bênção das alianças e efeito clássico de altar.</li>
+                        <li><b>Decoração Emocionante:</b> Tapete passadeira, arranjos de flores românticas e iluminação acolhedora.</li>
+                        <li><b>Festa Memorável:</b> Espaço para receber amigos, música, sessão de fotos e momentos inesquecíveis.</li>
+                    </ul>
+                    <div class="preco-estimado">Investimento Médio: <br><span>R$ 15.000 - R$ 40.000+</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-despedida">
+            <div class="texto-obrigado">
+                Muito obrigado por entrar e fazer parte do nosso site secreto! <br>
+                Cada detalhe aqui foi feito para lembrar o quanto nossa história é linda. ❤️
+            </div>
+
+            <div class="grid-fotos-flutuantes">
+                <div class="foto-flutuante-wrapper f-1">
+                    <img src="foto1.webp" alt="Nossa lembrança 1" onerror="this.style.display='none';">
+                </div>
+                <div class="foto-flutuante-wrapper f-2">
+                    <img src="foto2.webp" alt="Nossa lembrança 2" onerror="this.style.display='none';">
+                </div>
+                <div class="foto-flutuante-wrapper f-3">
+                    <img src="foto 3.webp" alt="Nossa lembrança 3" onerror="this.style.display='none';">
+                </div>
+            </div>
+
+            <button class="btn-universal btn-voltar" style="max-width: 280px; margin: 0 auto;" onclick="recomecarTudo()">Voltar ao Início ✨</button>
+        </div>
+
+    </section>
+
+    <script>
+        // Carrega data e hora automaticamente
+        function carregarDataHora() {
+            const agora = new Date();
+            const ano = agora.getFullYear();
+            const mes = String(agora.getMonth() + 1).padStart(2, '0');
+            const dia = String(agora.getDate()).padStart(2, '0');
+            document.getElementById('data').value = `${ano}-${mes}-${dia}`;
+
+            const horas = String(agora.getHours()).padStart(2, '0');
+            const minutes = String(agora.getMinutes()).padStart(2, '0');
+            document.getElementById('horario').value = `${horas}:${minutes}`;
+        }
+
+        window.onload = carregarDataHora;
+
+        // Fallback dinâmico para a extensão da foto do Neymar
+        function tentarAlternativaJpg(imgElement) {
+            if (imgElement.src.endsWith('jpeg')) {
+                imgElement.src = 'foto 5.jpg';
+            } else {
+                imgElement.style.display = 'none';
+                imgElement.parentElement.style.backgroundColor = '#1a2a3a';
+            }
+        }
+
+        // Chuva flutuante de corações
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-glow');
+            heart.innerText = ['❤️', '💖', '💕', '💝'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+            heart.style.fontSize = Math.random() * 1 + 0.8 + "rem";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 500);
+
+        // Máscara automática para ajudar na digitação da data
+        document.getElementById('inputSenhaFinal').addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '').slice(0, 8);
+            if (v.length >= 5) {
+                e.target.value = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
+            } else if (v.length >= 3) {
+                e.target.value = `${v.slice(0, 2)}/${v.slice(2)}`;
+            } else {
+                e.target.value = v;
+            }
+        });
+
+        // Transições e fluxos das seções
+        function esconderTodasSecoes() {
+            document.getElementById('etapa-cadastro').style.display = 'none';
+            document.getElementById('etapa-tunel').style.display = 'none';
+            document.getElementById('etapa-carta').style.display = 'none';
+            document.getElementById('etapa-neymar').style.display = 'none';
+            document.getElementById('etapa-segredo').style.display = 'none';
+            document.getElementById('etapa-certidao').style.display = 'none';
+        }
+
+        function acionarRedemoinho(event) {
+            event.preventDefault();
+            const som = document.getElementById('musicaFundo');
+            som.play().catch(err => console.log("Áudio aguarda clique inicial:", err));
+
+            const cadastroSection = document.getElementById('etapa-cadastro');
+            const tunelSection = document.getElementById('etapa-tunel');
+            const nomeDigitado = document.getElementById('nome').value.trim();
+            
+            // Injeta o nome digitado no Cônjuge 01
+            document.getElementById('nomeConjuge1').innerText = nomeDigitado;
+
+            // Lógica inteligente para preencher o Cônjuge 2 automaticamente
+            if (nomeDigitado.toLowerCase() === 'bryan') {
+                document.getElementById('nomeConjuge2').innerText = "VITÓRIA ❤️";
+            } else if (nomeDigitado.toLowerCase() === 'vitoria' || nomeDigitado.toLowerCase() === 'vitória') {
+                document.getElementById('nomeConjuge2').innerText = "BRYAN ❤️";
+            } else {
+                document.getElementById('nomeConjuge2').innerText = "BRYAN ❤️";
+            }
+
+            cadastroSection.classList.add('efeito-redemoinho');
+            
+            setTimeout(() => {
+                cadastroSection.style.display = 'none';
+                cadastroSection.classList.remove('efeito-redemoinho');
+                
+                document.getElementById('titulo-boas-vindas').innerText = `Bem-vindo(a) ao nosso túnel, ${nomeDigitado}! ✨`;
+                
+                tunelSection.style.display = 'flex';
+                setTimeout(() => { tunelSection.style.opacity = '1'; }, 50);
+                window.scrollTo(0,0);
+            }, 1500);
+        }
+
+        // Função para alternar manualmente entre Bryan e Vitória na Certidão
+        function alternarNomesConjuge() {
+            const conjuge2 = document.getElementById('nomeConjuge2');
+            if (conjuge2.innerText.includes("BRYAN")) {
+                conjuge2.innerText = "VITÓRIA ❤️";
+            } else {
+                conjuge2.innerText = "BRYAN ❤️";
+            }
+        }
+
+        function irParaCarta() {
+            esconderTodasSecoes();
+            document.getElementById('etapa-carta').style.display = 'flex';
+            window.scrollTo(0,0);
+        }
+
+        function irParaNeymar() {
+            esconderTodasSecoes();
+            document.getElementById('etapa-neymar').style.display = 'flex';
+            window.scrollTo(0,0);
+        }
+
+        function voltarParaCarta() {
+            esconderTodasSecoes();
+            document.getElementById('etapa-carta').style.display = 'flex';
+            window.scrollTo(0,0);
+        }
+
+        function irParaSegredo() {
+            esconderTodasSecoes();
+            document.getElementById('etapa-segredo').style.display = 'flex';
+            window.scrollTo(0,0);
+        }
+
+        function irParaCertidao() {
+            esconderTodasSecoes();
+            document.getElementById('etapa-certidao').style.display = 'flex';
+            window.scrollTo(0,0);
+        }
+
+        // Validação da senha com efeito visual de abertura de cadeado
+        function validarSenhaFinal() {
+            const entrada = document.getElementById('inputSenhaFinal').value.trim();
+            const limpo = entrada.replace(/\D/g, '');
+            
+            if (entrada === "09/06/2026" || limpo === "09062026") {
+                const lockIcon = document.getElementById('lockIcon');
+                
+                lockIcon.style.transform = 'scale(1.3) rotate(-10deg)';
+                setTimeout(() => {
+                    lockIcon.innerText = '🔓';
+                    lockIcon.style.transform = 'scale(1.1) rotate(0deg)';
+                    document.getElementById('msgSucesso').style.display = 'block';
+                    document.getElementById('btnVerificarSenha').style.display = 'none';
+                }, 400);
+
+            } else {
+                alert("Código incorreto. Tente usar uma data muito importante para o nosso dia de hoje... ❤️");
+            }
+        }
+
+        function recomecarTudo() {
+            document.getElementById('musicaFundo').pause();
+            document.getElementById('musicaFundo').currentTime = 0;
+
+            // Limpa estados da tela secreta
+            document.getElementById('lockIcon').innerText = '🔒';
+            document.getElementById('lockIcon').style.transform = 'none';
+            document.getElementById('msgSucesso').style.display = 'none';
+            document.getElementById('btnVerificarSenha').style.display = 'block';
+            document.getElementById('inputSenhaFinal').value = '';
+
+            // Reset do Neymar
+            document.getElementById('imgNeymar').style.display = 'block';
+            document.getElementById('imgNeymar').src = 'foto 5.jpeg';
+
+            esconderTodasSecoes();
+            document.getElementById('etapa-tunel').style.opacity = '0';
+            document.getElementById('etapa-cadastro').style.display = 'flex';
+            document.getElementById('meuFormulario').reset();
+            carregarDataHora();
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
